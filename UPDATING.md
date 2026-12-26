@@ -1307,6 +1307,13 @@ assists people when migrating to a new version.
   on Teradata will regroup, and cached results may show the old buckets until
   they expire.
 
+- The `Minute` and `Hour` time grains for Teradata now return a `TIMESTAMP(0)`
+  truncated to the minute or hour. Previously they used
+  `TRUNC(CAST(... AS DATE), 'MI')` and `'HH'`, and a `DATE` has no time of
+  day, so both grains grouped rows by day. Existing Minute- and Hour-grain
+  charts on Teradata will show one bucket per minute or hour instead of one per
+  day, and cached results may show the old buckets until they expire.
+
 - The `Week` time grain for Denodo now uses `TRUNC(..., 'IW')`, so weeks
   always start on Monday, as they do for Oracle and Teradata above. Previously
   `'W'` aligned weeks to the weekday of the 1st of each month, so the week
@@ -4460,11 +4467,11 @@ See `superset/mcp_service/PRODUCTION.md` for deployment guides.
 
   # After (Superset 6.x) - Option 1: Use theme system (recommended)
   THEME_DEFAULT = {
-    "token": {
-      "brandAppName": "My Custom App",  # Window titles
-      "brandLogoAlt": "My Custom App",  # Logo alt text
-      "brandLogoUrl": "/static/assets/images/custom_logo.png"
-    }
+      "token": {
+          "brandAppName": "My Custom App",  # Window titles
+          "brandLogoAlt": "My Custom App",  # Logo alt text
+          "brandLogoUrl": "/static/assets/images/custom_logo.png",
+      }
   }
 
   # After (Superset 6.x) - Option 2: Temporary fallback
@@ -4478,18 +4485,18 @@ See `superset/mcp_service/PRODUCTION.md` for deployment guides.
   - **Before:**
   ```python
   CUSTOM_FONT_URLS = [
-    "https://fonts.example.com/myfont.css",
+      "https://fonts.example.com/myfont.css",
   ]
   ```
   - **After:**
   ```python
   THEME_DEFAULT = {
-    "token": {
-      "fontUrls": [
-        "https://fonts.example.com/myfont.css",
-        ],
-        # ... other tokens
-    }
+      "token": {
+          "fontUrls": [
+              "https://fonts.example.com/myfont.css",
+          ],
+          # ... other tokens
+      }
   }
   ```
 
