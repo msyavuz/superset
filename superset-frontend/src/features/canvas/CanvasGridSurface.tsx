@@ -773,13 +773,12 @@ const Chrome = styled.div<{ offset: number; editable: boolean; shift: number }>`
       /*
        * Clear of the widget's right edge, where both the resize handle and a
        * scrollbar live, and level with the grip's inset on the left. See
-       * WithQuery, which uses the same inset when it renders in place.
+       * WithQuery, which uses the same inset when it renders in place. In a
+       * draft the handles hold the top right, so the menu sits left of them.
        */
       right: ${
         editable
-          ? // In a draft the top right is the handles'; the menu, which there
-            // holds the widget's edit dialog, sits left of them.
-            theme.sizeUnit * MENU_RIGHT_UNITS + shift
+          ? theme.sizeUnit * MENU_RIGHT_UNITS + shift
           : theme.sizeUnit * 4
       }px;
       pointer-events: auto;
